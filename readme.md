@@ -22,7 +22,7 @@ A simple **Inter-Process Communication (IPC)** based project demonstrating:
   - [Why TCP instead of UDP?](#5-why-tcp-instead-of-udp)
 - [Build & Run](#-build--run)
 - [Example](#-example)
-- [Notes]
+- [Notes](#-notes)
 - [Author](#-author)
 
 
@@ -56,7 +56,7 @@ IPC-Client-Server/
     ├── build/Makefile
     ├── include/as_4_1_client.h
     ├── src/as_4_1_client.c
-    ├── output.txt
+    ├── test.txt
     ├── doc
 
 ```
@@ -184,13 +184,6 @@ The system checks:
 - Invalid input
 - Network errors
 
-The server returns:
-```
-OK <filesize>
-ERR_NOFILE
-ERR_READ
-```
-
 ---
 
 ### 5. Why TCP instead of UDP?
@@ -210,26 +203,31 @@ Since this system focuses on **accurate file delivery**, TCP is the correct choi
 
 ### **1. Build the Server**
 ```bash
-cd as_4_1_server
-gcc server.c -o server -lpthread
+make
 ```
-
+or
+```bash
+make -C as_4_1_server/build/
+```
 ### Run:
 ```bash
-./server <PORT>
+./as_4_1_server/bin/as_4_1_server
 ```
 
 ---
 
 ### **2. Build the Client**
 ```bash
-cd as_4_1_client
-gcc client.c -o client
+make
 ```
-
+or
+```bash
+make -C as_4_1_client/build/
+```
 ### Run:
 ```bash
-./client <SERVER_IP> <PORT> <input.txt>
+./as_4_1_client/bin/as_4_1_client <ip>
+<path of the file>
 ```
 
 ---
@@ -237,18 +235,19 @@ gcc client.c -o client
 ## 🧪 Example
 
 ```
-./server 8080
-./client 127.0.0.1 8080 input.txt
+./as_4_1_server/bin/as_4_1_server
+./as_4_1_client/bin/as_4_1_client 127.0.0.1
+as_4_1_client/test.txt
 ```
 
-**input.txt**
+**test.txt**
 ```
-hello world
+werfsdgfverrrrrrrrrrrrrrrrrrrrrrrrrrrrr
 ```
 
 **output.txt**
 ```
-HELLO WORLD
+WERFSDGFVERRRRRRRRRRRRRRRRRRRRRRRRRRRRR
 ```
 
 ---
@@ -262,5 +261,5 @@ HELLO WORLD
 ---
 
 ## 👤 Author
-Manvendra
+Manvendra Pratap Singh
 
